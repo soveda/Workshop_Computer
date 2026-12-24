@@ -3201,7 +3201,7 @@ private:
         int32_t mainUnits =
             (clamp12(knob) * MainPitchOctaves * PitchUnitsPerOctave) / 4095;
         int32_t inputUnits =
-            (pitchInput * 268435) >> 16; // 4096 pitch units per 1000 mV
+            (int32_t)(((int64_t)pitchInput * 268435) >> 16); // 4096 units per 1000 mV
 
         return mainUnits + inputUnits;
     }
